@@ -1,0 +1,27 @@
+services:
+  minio:
+    image: minio/minio
+    command: server /data
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9000:9000"
+
+  app:
+    build: .
+    environment:
+      ARTCREATOR_S3_ENDPOINT_URL: http://minio:9000
+      ARTCREATOR_PUBLIC_BASE_URL: http://localhost:8000
+    ports:
+      - "8000:8000"
+    depends_on:
+      - minio
+
+  tests:
+    build: .
+    environment:
+      ARTCREATOR_S3_ENDPOINT_URL: http://minio:9000
+    depends_on:
+      - minio
+    command: ["pytest"]

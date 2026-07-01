@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frame Art Creator</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>Frame Art Creator</h1>
+    <p class="lead">
+      Upload a picture and get a {{ ttl_hours }}h link, formatted for Samsung Frame TVs (3840&times;2160).
+      Large images are centre-cropped; smaller ones are padded with your chosen fill.
+    </p>
+
+    <form id="upload-form">
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+        <span id="dropzone-label">Drop an image here or click to choose</span>
+      </label>
+
+      <fieldset id="output">
+        <legend>Output</legend>
+        <label><input type="radio" name="output" value="cover" checked> Crop to fill the screen
+          <span class="muted">— scales up or down, crops the edges</span></label>
+        <label><input type="radio" name="output" value="black"> Black border</label>
+        <label><input type="radio" name="output" value="white"> White border</label>
+        <label><input type="radio" name="output" value="color"> Colour border
+          <input type="color" id="color" value="#222222"></label>
+        <label><input type="radio" name="output" value="frame"> Frame
+          <select id="frame_id">
+            {% for frame in frames %}<option value="{{ frame.id }}">{{ frame.name }}</option>{% endfor %}
+          </select>
+        </label>
+      </fieldset>
+
+      <button type="submit" id="submit">Create link</button>
+    </form>
+
+    <section id="result" hidden>
+      <p class="result-label">Your {{ ttl_hours }}h link</p>
+      <div class="result-row">
+        <a id="result-url" href="#" target="_blank" rel="noopener"></a>
+        <button type="button" id="copy">Copy</button>
+      </div>
+      <img id="preview" alt="Formatted preview">
+
+      <div class="frame-send">
+        <p class="result-label">Send straight to your Frame TV
+          <span class="muted">— this server must be on the same Wi-Fi as the TV</span></p>
+        <div class="result-row">
+          <input type="text" id="tv-host" placeholder="TV IP address, e.g. 192.168.1.42">
+          <button type="button" id="send-tv">Send to TV</button>
+        </div>
+        <p id="tv-status" class="muted" hidden></p>
+        <p class="hint muted">First time: accept the connection prompt on the TV screen.</p>
+      </div>
+    </section>
+
+    <p id="error" class="error" hidden></p>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
